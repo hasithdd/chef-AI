@@ -5,16 +5,18 @@ import os
 from langchain.tools import tool  
 from langchain.messages import HumanMessage
 from langchain_openai import ChatOpenAI
-from langgraph.checkpoint.memory import InMemorySaver  
 from langchain.agents import create_agent
 from tavily import TavilyClient
+from typing import Dict, Any
 
-web_search_tool = TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
+tavily_client = TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
 
 @tool
-def web_search(query: str) -> str:
-    """Use this tool to search the web for relevant information."""
-    return web_search_tool.search(query)
+def web_search(query: str) -> Dict[str, Any]:
+
+    """Search the web for information"""
+
+    return tavily_client.search(query)
 
 SYSTEM_PROMPT = """
 
@@ -39,7 +41,6 @@ MODEL =ChatOpenAI(
 chef_agent = create_agent(
     model=MODEL,  
     tools=[web_search],
-    checkpointer=InMemorySaver(),
     system_prompt=SYSTEM_PROMPT,  
 )
 
