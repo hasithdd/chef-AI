@@ -36,6 +36,7 @@ MODEL =ChatOpenAI(
     base_url=VLLM_ENDPOINT,
     api_key="None",
     temperature=0.7,
+    chat_template_kwargs={"enable_thinking": False} # Disable "thinking" messages
 )
 
 chef_agent = create_agent(
