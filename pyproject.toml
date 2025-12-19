@@ -4,4 +4,16 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "dotenv>=0.9.9",
+    "langchain>=1.2.0",
+    "langchain-openai>=1.1.6",
+    "pre-commit>=4.5.1",
+    "ruff>=0.14.10",
+    "tavily>=1.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+]
